@@ -186,7 +186,7 @@ jobs:
           echo "latest=latest" >> "$GITHUB_OUTPUT"
 
       - name: Build & push backend
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: phishguard/backend
           push: true
@@ -195,7 +195,7 @@ jobs:
             ${{ env.REGISTRY }}/${{ env.IMAGE_BASE }}-backend:${{ steps.tags.outputs.latest }}
 
       - name: Build & push frontend
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: phishguard/frontend
           push: true
@@ -204,7 +204,7 @@ jobs:
             ${{ env.REGISTRY }}/${{ env.IMAGE_BASE }}-frontend:${{ steps.tags.outputs.latest }}
 
       - name: Build & push ML service
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: phishguard
           file: phishguard/ml/service/Dockerfile
