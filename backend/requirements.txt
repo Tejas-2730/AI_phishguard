@@ -17,7 +17,7 @@ aiohttp>=3.9.0,<3.10.0
 # --- Database ---
 sqlalchemy>=2.0.30,<2.1.0
 aiosqlite>=0.20.0,<1.0.0        # async SQLite driver (local development)
-asyncpg>=0.29.0,<0.30.0          # async PostgreSQL driver
+asyncpg>=0.31.0,<0.32.0          # async PostgreSQL driver
 psycopg2-binary>=2.9.9,<3.0.0    # sync driver for Alembic migrations
 alembic>=1.13.0,<1.14.0
 
