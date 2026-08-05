@@ -57,7 +57,7 @@ shap>=0.45.0,<0.46.0
 orjson>=3.10.0,<4.0.0            # faster JSON for FastAPI responses
 python-dotenv>=1.0.0,<2.0.0
 pyyaml>=6.0.1,<7.0.0
-httptools>=0.6.0,<0.7.0
+httptools>=0.8.0,<0.9.0
 
 # --- Logging & monitoring ---
 structlog>=24.1.0,<25.0.0
