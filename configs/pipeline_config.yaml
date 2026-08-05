@@ -1,0 +1,128 @@
+# =============================================================================
+# PhishGuard – Master Pipeline Configuration  (v1.0)
+# =============================================================================
+# All runtime parameters are defined here.
+# Override any value via environment variable: PHISHGUARD__<SECTION>__<KEY>
+# =============================================================================
+
+project:
+  name: "PhishGuard"
+  version: "1.0.0"
+  random_seed: 42
+
+# ── Data sources ──────────────────────────────────────────────────────────────
+data:
+  raw_dir:       "data/raw"
+  processed_dir: "data/processed"
+  features_dir:  "data/features"
+  datasets_dir:  "data/datasets"
+
+  sources:
+    phishtank:
+      url: "http://data.phishtank.com/data/online-valid.json.bz2"
+      format: "json_bz2"
+      label: 1
+      max_records: 50000
+      timeout_seconds: 120
+      retry_attempts: 3
+      retry_backoff_seconds: 5
+      output_file: "data/raw/phishtank/phishtank_raw.csv"
+
+    openphish:
+      url: "https://openphish.com/feed.txt"
+      format: "txt"
+      label: 1
+      max_records: 20000
+      timeout_seconds: 60
+      retry_attempts: 3
+      retry_backoff_seconds: 5
+      output_file: "data/raw/openphish/openphish_raw.csv"
+
+    tranco:
+      url: "https://tranco-list.eu/top-1m.csv.zip"
+      format: "csv_zip"
+      label: 0
+      max_records: 50000
+      timeout_seconds: 180
+      retry_attempts: 3
+      retry_backoff_seconds: 10
+      output_file: "data/raw/tranco/tranco_raw.csv"
+
+    umbrella:
+      url: "http://s3-us-west-1.amazonaws.com/umbrella-static/top-1m.csv.zip"
+      format: "csv_zip"
+      label: 0
+      max_records: 20000
+      timeout_seconds: 180
+      retry_attempts: 3
+      retry_backoff_seconds: 10
+      output_file: "data/raw/umbrella/umbrella_raw.csv"
+
+# ── Cleaning ──────────────────────────────────────────────────────────────────
+cleaning:
+  remove_duplicates: true
+  normalize_urls: true
+  min_url_length: 10
+  max_url_length: 2048
+  drop_private_ips: true
+  drop_localhost: true
+  output_file: "data/processed/cleaned_dataset.parquet"
+
+# ── Validation ────────────────────────────────────────────────────────────────
+validation:
+  max_missing_ratio: 0.20
+  required_columns: ["url", "label"]
+  valid_labels: [0, 1]
+  report_dir: "data/processed/validation_reports"
+
+# ── Balancing ─────────────────────────────────────────────────────────────────
+balancing:
+  strategy: "smote"            # none | undersample | oversample | smote
+  target_ratio: 1.0
+  smote_k_neighbors: 5
+  output_file: "data/processed/balanced_dataset.parquet"
+
+# ── Feature extraction ────────────────────────────────────────────────────────
+features:
+  url_features: true
+  whois_features: true
+  whois_timeout_seconds: 8
+  ssl_features: true
+  ssl_timeout_seconds: 8
+  content_features: false
+  content_timeout_seconds: 15
+  max_workers: 20
+  output_file: "data/features/feature_dataset.parquet"
+
+# ── Dataset split ─────────────────────────────────────────────────────────────
+split:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  stratify: true
+  output_dir: "data/datasets"
+
+# ── Dataset versioning (DVC) ──────────────────────────────────────────────────
+versioning:
+  enabled: true
+  dvc_remote: "s3://phishguard-data/dvc-store"
+  version_file: "data/.dataset_version.json"
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+logging:
+  level: "INFO"
+  log_dir: "logs/pipeline"
+  max_bytes: 10485760
+  backup_count: 5
+  format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+
+# ── EDA ───────────────────────────────────────────────────────────────────────
+eda:
+  output_dir: "notebooks/eda_outputs"
+  figure_dpi: 150
+  figure_format: "png"
+
+# ── Quality reporting ─────────────────────────────────────────────────────────
+reporting:
+  output_dir: "data/processed/quality_reports"
+  export_formats: ["html", "csv", "json"]

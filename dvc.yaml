@@ -1,0 +1,40 @@
+# ===================================================================
+# PhishGuard – DVC pipeline
+#   Reproducible data → train → evaluate workflow.
+#
+# Stages reference the existing training script and the MLOps
+# validation pipeline. Run with:
+#   dvc repro            # run the whole pipeline (skips up-to-date stages)
+#   dvc repro train      # run one stage
+#   dvc dag              # visualise the DAG
+# ===================================================================
+stages:
+  train:
+    cmd: python ml/train_all.py
+    deps:
+      - data/datasets/train
+      - data/datasets/val
+      - ml/train_all.py
+      - ml/dnn
+      - ml/ensemble
+      - ml/preprocessing
+      - ml/registry
+    outs:
+      - models/random_forest
+      - models/xgboost
+      - models/dnn
+      - models/ensemble
+
+  evaluate:
+    cmd: python -m ml.mlops.pipeline evaluate --models rf,xgb,dnn,ensemble
+    deps:
+      - models/random_forest
+      - models/xgboost
+      - models/dnn
+      - models/ensemble
+      - data/datasets/test
+      - ml/mlops
+      - ml/evaluation
+    outs:
+      - ml/outputs/reports
+      - ml/outputs/plots

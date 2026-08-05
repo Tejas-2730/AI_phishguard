@@ -1,0 +1,102 @@
+# PhishGuard Helm Chart Values
+# ⚠️ Override for your environment
+
+## Global settings
+global:
+  environment: production
+  namespace: phishguard
+
+## Backend API configuration
+backend:
+  replicaCount: 2
+  image:
+    repository: phishguard/backend
+    tag: latest
+    pullPolicy: Always
+  service:
+    port: 8000
+    type: ClusterIP
+  resources:
+    requests:
+      cpu: 500m
+      memory: 512Mi
+    limits:
+      cpu: "2"
+      memory: 2Gi
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 80
+  env:
+    ENVIRONMENT: production
+    LOG_LEVEL: INFO
+    CORS_ORIGINS: "https://phishguard.example.com"
+    API_RATE_LIMIT: "100/minute"
+
+## Frontend configuration
+frontend:
+  replicaCount: 1
+  image:
+    repository: phishguard/frontend
+    tag: latest
+    pullPolicy: Always
+  service:
+    port: 80
+    type: ClusterIP
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+## Database configuration
+postgresql:
+  enabled: true
+  image:
+    repository: postgres
+    tag: 16-alpine
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "2"
+      memory: 4Gi
+  storageSize: 50Gi
+  database: phishguard
+  user: phishguard
+
+## Redis configuration
+redis:
+  enabled: true
+  image:
+    repository: redis
+    tag: 7-alpine
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+## Ingress configuration
+ingress:
+  enabled: true
+  host: phishguard.example.com
+  tls:
+    enabled: true
+    clusterIssuer: letsencrypt-prod
+
+## Secrets (override in CI/CD or with external-secrets-operator)
+secrets:
+  PHISHGUARD_SECRET_KEY: "change-this"
+  PHISHGUARD_JWT_SECRET_KEY: "change-this-too"
+  POSTGRES_PASSWORD: "change-this-password"
+  VIRUSTOTAL_API_KEY: ""
+  GOOGLE_SAFE_BROWSING_API_KEY: ""
+  ABUSEIPDB_API_KEY: ""

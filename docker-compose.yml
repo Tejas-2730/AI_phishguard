@@ -1,0 +1,84 @@
+version: '3.9'
+
+# ===================================================================
+# PhishGuard – Backend Containerization Stack
+# ===================================================================
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    container_name: phishguard-backend
+    environment:
+      PHISHGUARD_SECRET_KEY: ${PHISHGUARD_SECRET_KEY:-mysecretkey12345678901234567890}
+      PHISHGUARD_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-phishguard}:${PHISHGUARD_DATABASE_URL_PASS:-phishguard_secure_password}@phishguard-postgres:5432/${POSTGRES_DB:-phishguard}
+      PHISHGUARD_DATABASE_URL_SYNC: postgresql+psycopg2://${POSTGRES_USER:-phishguard}:${PHISHGUARD_DATABASE_URL_PASS:-phishguard_secure_password}@phishguard-postgres:5432/${POSTGRES_DB:-phishguard}
+      PHISHGUARD_REDIS_URL: redis://phishguard-redis:6379/0
+      PHISHGUARD_CELERY_BROKER_URL: redis://phishguard-redis:6379/1
+      PHISHGUARD_CELERY_RESULT_BACKEND: redis://phishguard-redis:6379/2
+      PHISHGUARD_ENVIRONMENT: ${PHISHGUARD_ENVIRONMENT:-production}
+      PHISHGUARD_DEBUG: "false"
+    ports:
+      - "8000:8000"
+    networks:
+      - phishguard-network
+    volumes:
+      - ./models:/app/models:ro
+      - ./data:/app/data:ro
+      - ./ml:/app/ml:ro
+      - ./src:/app/src:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+
+  postgres:
+    image: postgres:16
+    container_name: phishguard-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-phishguard}
+      POSTGRES_PASSWORD: ${POSTGRES_DATABASE_URL_PASS:-phishguard_secure_password}
+      POSTGRES_DB: ${POSTGRES_DB:-phishguard}
+    volumes:
+      - phishguard-postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - phishguard-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: phishguard-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - phishguard-redis-data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - phishguard-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  phishguard-postgres-data:
+    external: true
+  phishguard-redis-data:
+    external: true
+
+networks:
+  phishguard-network:
+    external: true

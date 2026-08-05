@@ -1,0 +1,15 @@
+# DVC ignore file – patterns DVC never tracks
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+node_modules/
+**/*.db
+**/*.db.bak
+*.log
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+mlruns/
+dvcstore/
+*.pdf

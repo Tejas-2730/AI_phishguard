@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local databases & caches — never ship these
+*.db
+*.db.bak
+*.sqlite3
+test_*.db
+_smoke.db
+intel_cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & reports
+logs/
+*.log
+reports/
+uploads/
+*.pdf
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+nul

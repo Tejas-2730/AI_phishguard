@@ -1,0 +1,98 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Data (large files – use DVC)
+data/raw/
+data/processed/
+data/features/
+data/datasets/
+
+# Models (large files – use DVC/registry)
+models/*.joblib
+models/*.keras
+models/*.pkl
+
+# Logs
+logs/
+*.log
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test
+.pytest_cache/
+.coverage
+htmlcov/
+
+# DVC
+.dvc/cache/
+
+# Local databases
+*.db
+*.sqlite
+
+# ML experiment files
+mlruns/
+mlflow.db
+catboost_info/
+
+# Generated reports
+reports/
+*.pdf
+
+# Generated JSON outputs
+*_resp.json
+*_report.json
+*_so.json
+*_v2.json
+fresh_*.json
+analysis*.json
+validation_results.json
+
+# Temporary files
+.tmp_chrome_screenshots/
+temp_services.txt
+nul
+
+# Generated artifacts
+artifacts/
+
+# Binary outputs
+*.bin
+
+# DVC managed files
+data/
+models/
+
+# Generated outputs
+*_id.txt
+*_latest_aid.txt
+*_report*.json

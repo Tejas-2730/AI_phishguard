@@ -1,0 +1,110 @@
+version: '3.9'
+
+# ===================================================================
+# PhishGuard – Production deployment override
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# Production differences vs. the dev stack:
+#   - No host ports for db/cache/ml (private network only)
+#   - Explicit resource limits on every service
+#   - Read-only root filesystems where possible
+#   - Redis persistence + bounded memory
+#   - Secrets must come from the environment (never the default values)
+# ===================================================================
+
+services:
+  db:
+    ports: []                                    # not reachable from the host
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+
+  cache:
+    ports: []                                    # not reachable from the host
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "512mb", "--maxmemory-policy", "allkeys-lru"]
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+
+  ml:
+    ports: []
+    read_only: true
+    tmpfs:
+      - /tmp
+    deploy:
+      resources:
+        limits:
+          cpus: "4.0"
+          memory: 4G
+        reservations:
+          cpus: "1.0"
+          memory: 1G
+
+  backend:
+    ports: ["8000:8000"]                          # behind a reverse proxy normally
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/uploads
+      - /app/logs
+    environment:
+      # MUST be set from a secrets manager in production
+      PHISHGUARD_SECRET_KEY: ${PHISHGUARD_SECRET_KEY:?Set PHISHGUARD_SECRET_KEY}
+      PHISHGUARD_ENVIRONMENT: production
+      PHISHGUARD_DEBUG: "false"
+      PHISHGUARD_LOG_LEVEL: ${PHISHGUARD_LOG_LEVEL:-INFO}
+      PHISHGUARD_LOG_FORMAT: json
+    deploy:
+      replicas: ${BACKEND_REPLICAS:-2}
+      update_config:
+        order: start-first
+        failure_action: rollback
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+
+  frontend:
+    ports: ["80:8080"]
+    deploy:
+      replicas: ${FRONTEND_REPLICAS:-1}
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+        reservations:
+          cpus: "0.1"
+          memory: 128M
+
+  celery_worker:
+    read_only: true
+    tmpfs:
+      - /tmp
+    deploy:
+      replicas: ${CELERY_REPLICAS:-1}
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+
+# Object-storage style persistence note: swap `postgres_data` / `redis_data`
+# named volumes for provider-managed PostgreSQL/Redis in real production
+# (RDS, Cloud SQL, ElastiCache, Upstash, …) — see docs/CLOUD_ARCHITECTURE.md.

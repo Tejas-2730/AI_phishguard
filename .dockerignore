@@ -1,0 +1,32 @@
+# Big or irrelevant directories for the ML service build context
+**/node_modules
+**/.venv
+**/venv
+**/__pycache__
+*.py[cod]
+**/dist
+frontend/
+backend/
+src/
+ui_backup_phase3/
+docs/
+deploy/
+helm/
+tests/
+scripts/
+notebooks/
+artifacts/
+reports/
+logs/
+data/
+
+# Local databases, caches, secrets
+**/*.db
+**/*.db.bak
+**/.env
+**/.env.*
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+*.pdf
+nul

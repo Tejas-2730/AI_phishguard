@@ -1,0 +1,7 @@
+apiVersion: v2
+name: phishguard
+description: PhishGuard Enterprise AI Security Platform
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+dependencies: []

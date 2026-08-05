@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: phishguard-config
+  namespace: phishguard
+data:
+  ENVIRONMENT: "production"
+  LOG_LEVEL: "INFO"
+  DATABASE_URL: "sqlite:///data/phishguard.db"
+  CORS_ORIGINS: "https://phishguard.example.com"
+  API_RATE_LIMIT: "100/minute"
+  MAX_CONCURRENT_SCANS: "10"
+  REDIS_URL: "redis://phishguard-redis:6379/0"

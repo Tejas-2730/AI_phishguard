@@ -1,0 +1,1 @@
+{"dns_time_ms": 0.1, "whois_time_ms": 0.1, "ssl_time_ms": 0.1, "http_time_ms": 0.1, "threat_intel": {"overall_verdict": "legitimate", "threat_count": 0, "virustotal_malicious": 0, "gsb_unsafe": false, "abuseipdb_confidence": 0, "sources_queried": 4}}

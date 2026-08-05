@@ -1,0 +1,614 @@
+[
+  {
+    "name": "health",
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "ok": true,
+    "note": "connected",
+    "elapsed_ms": 4982
+  },
+  {
+    "name": "root",
+    "method": "GET",
+    "path": "/",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 4986
+  },
+  {
+    "name": "docs",
+    "method": "GET",
+    "path": "/docs",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 4989
+  },
+  {
+    "name": "openapi",
+    "method": "GET",
+    "path": "/openapi.json",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 5066
+  },
+  {
+    "name": "metrics",
+    "method": "GET",
+    "path": "/metrics",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 5071
+  },
+  {
+    "name": "register",
+    "method": "POST",
+    "path": "/api/v1/auth/register",
+    "status": 201,
+    "ok": true,
+    "note": "created user",
+    "elapsed_ms": 6540
+  },
+  {
+    "name": "register-duplicate",
+    "method": "POST",
+    "path": "/api/v1/auth/register",
+    "status": 409,
+    "ok": true,
+    "note": "duplicate email",
+    "elapsed_ms": 6547
+  },
+  {
+    "name": "login",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 6785
+  },
+  {
+    "name": "login-cookie",
+    "method": "POST",
+    "path": "/api/v1/auth/login (cookie)",
+    "status": 200,
+    "ok": true,
+    "note": "refresh cookie set",
+    "elapsed_ms": 6785
+  },
+  {
+    "name": "login-bad-password",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "status": 401,
+    "ok": true,
+    "note": "invalid creds rejected",
+    "elapsed_ms": 7022
+  },
+  {
+    "name": "me",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200,
+    "ok": true,
+    "note": "phase1.engineer@example.com",
+    "elapsed_ms": 7031
+  },
+  {
+    "name": "refresh",
+    "method": "POST",
+    "path": "/api/v1/auth/refresh",
+    "status": 200,
+    "ok": true,
+    "note": "token rotation",
+    "elapsed_ms": 7048
+  },
+  {
+    "name": "me-no-token",
+    "method": "GET",
+    "path": "/api/v1/auth/me (no token)",
+    "status": 401,
+    "ok": true,
+    "note": "auth enforced",
+    "elapsed_ms": 7051
+  },
+  {
+    "name": "profile-update",
+    "method": "PUT",
+    "path": "/api/v1/auth/profile",
+    "status": 200,
+    "ok": true,
+    "note": "name=Phase 1 Updated",
+    "elapsed_ms": 7068
+  },
+  {
+    "name": "analyze-google",
+    "method": "POST",
+    "path": "/api/v1/analysis",
+    "status": 200,
+    "ok": "a6be1077-7213-4f81-8bc8-e17aed17ece3",
+    "note": "verdict=legitimate risk=0 elapsed=80.9s",
+    "elapsed_ms": 87996
+  },
+  {
+    "name": "analysis-features",
+    "method": "GET",
+    "path": "/api/v1/analysis/a6be1077-7213-4f81-8bc8-e17aed17ece3/features",
+    "status": 200,
+    "ok": true,
+    "note": "53 feature fields present",
+    "elapsed_ms": 89022
+  },
+  {
+    "name": "risk-breakdown",
+    "method": "GET",
+    "path": "/api/v1/analysis/a6be1077-7213-4f81-8bc8-e17aed17ece3/risk-breakdown",
+    "status": 200,
+    "ok": true,
+    "note": "score=0 level=LOW factors=0",
+    "elapsed_ms": 89028
+  },
+  {
+    "name": "analysis-get",
+    "method": "GET",
+    "path": "/api/v1/analysis/a6be1077-7213-4f81-8bc8-e17aed17ece3",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 89053
+  },
+  {
+    "name": "prediction-detail",
+    "method": "GET",
+    "path": "/api/v1/predictions/a6be1077-7213-4f81-8bc8-e17aed17ece3",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 89061
+  },
+  {
+    "name": "analyze-suspicious",
+    "method": "POST",
+    "path": "/api/v1/analysis",
+    "status": 200,
+    "ok": true,
+    "note": "verdict=phishing risk=56 elapsed=81.2s",
+    "elapsed_ms": 170306
+  },
+  {
+    "name": "short-url",
+    "method": "POST",
+    "path": "/api/v1/analysis (len<3)",
+    "status": 422,
+    "ok": true,
+    "note": "validation enforced",
+    "elapsed_ms": 171329
+  },
+  {
+    "name": "empty-url",
+    "method": "POST",
+    "path": "/api/v1/analysis (empty)",
+    "status": 422,
+    "ok": true,
+    "note": "validation enforced",
+    "elapsed_ms": 171338
+  },
+  {
+    "name": "analysis-404",
+    "method": "GET",
+    "path": "/api/v1/analysis/{uuid} (missing)",
+    "status": 404,
+    "ok": true,
+    "note": "404 handled",
+    "elapsed_ms": 171345
+  },
+  {
+    "name": "history",
+    "method": "GET",
+    "path": "/api/v1/predictions",
+    "status": 200,
+    "ok": true,
+    "note": "total=2 items=2",
+    "elapsed_ms": 171357
+  },
+  {
+    "name": "prediction-stats",
+    "method": "GET",
+    "path": "/api/v1/predictions/stats",
+    "status": 200,
+    "ok": true,
+    "note": "{\"total_scans\": 2, \"verdict_distribution\": {\"legitimate\": 1, \"phishing\": 1}, \"average_confidence\": 0.9955, \"average_risk",
+    "elapsed_ms": 171369
+  },
+  {
+    "name": "dashboard-stats",
+    "method": "GET",
+    "path": "/api/v1/dashboard/stats",
+    "status": 200,
+    "ok": true,
+    "note": "total_scans=2 phishing=1",
+    "elapsed_ms": 171385
+  },
+  {
+    "name": "dashboard-trends",
+    "method": "GET",
+    "path": "/api/v1/dashboard/trends?days=7",
+    "status": 200,
+    "ok": true,
+    "note": "daily_points=1",
+    "elapsed_ms": 171400
+  },
+  {
+    "name": "dashboard-stats-noauth",
+    "method": "GET",
+    "path": "/api/v1/dashboard/stats (no token)",
+    "status": 401,
+    "ok": true,
+    "note": "auth enforced",
+    "elapsed_ms": 171404
+  },
+  {
+    "name": "shap-local",
+    "method": "GET",
+    "path": "/api/v1/shap/a6be1077-7213-4f81-8bc8-e17aed17ece3",
+    "status": 200,
+    "ok": true,
+    "note": "200=ready / 404=still computing",
+    "elapsed_ms": 171414
+  },
+  {
+    "name": "shap-global",
+    "method": "GET",
+    "path": "/api/v1/shap/global/xgb",
+    "status": 200,
+    "ok": true,
+    "note": "endpoint reachable",
+    "elapsed_ms": 171417
+  },
+  {
+    "name": "analysis-threat-intel",
+    "method": "GET",
+    "path": "/api/v1/analysis/a6be1077-7213-4f81-8bc8-e17aed17ece3/threat-intel",
+    "status": 404,
+    "ok": true,
+    "note": "404 expected (TI disabled for scan)",
+    "elapsed_ms": 171426
+  },
+  {
+    "name": "report-json",
+    "method": "GET",
+    "path": "/api/v1/reports/a6be1077-7213-4f81-8bc8-e17aed17ece3/json",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 171449
+  },
+  {
+    "name": "report-csv",
+    "method": "GET",
+    "path": "/api/v1/reports/a6be1077-7213-4f81-8bc8-e17aed17ece3/csv",
+    "status": 200,
+    "ok": true,
+    "note": "bytes=226",
+    "elapsed_ms": 171466
+  },
+  {
+    "name": "report-pdf",
+    "method": "GET",
+    "path": "/api/v1/reports/a6be1077-7213-4f81-8bc8-e17aed17ece3/pdf",
+    "status": 200,
+    "ok": true,
+    "note": "bytes=4378",
+    "elapsed_ms": 171570
+  },
+  {
+    "name": "intel-domain",
+    "method": "GET",
+    "path": "/api/v1/intelligence/domain/{id}",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 171585
+  },
+  {
+    "name": "intel-trust",
+    "method": "GET",
+    "path": "/api/v1/intelligence/trust/{id}",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 171596
+  },
+  {
+    "name": "intel-hosting",
+    "method": "GET",
+    "path": "/api/v1/intelligence/hosting/{id}",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 171603
+  },
+  {
+    "name": "intel-technology",
+    "method": "GET",
+    "path": "/api/v1/intelligence/technology/{id}",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 171612
+  },
+  {
+    "name": "intel-privacy",
+    "method": "GET",
+    "path": "/api/v1/intelligence/privacy/{id}",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 171621
+  },
+  {
+    "name": "intel-business",
+    "method": "GET",
+    "path": "/api/v1/intelligence/business/{id}",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 171635
+  },
+  {
+    "name": "intel-reviews",
+    "method": "GET",
+    "path": "/api/v1/intelligence/reviews/{id}",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 171643
+  },
+  {
+    "name": "intel-popularity",
+    "method": "GET",
+    "path": "/api/v1/intelligence/popularity/{id}",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 171651
+  },
+  {
+    "name": "intel-evidence",
+    "method": "GET",
+    "path": "/api/v1/intelligence/evidence/{id}",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 171840
+  },
+  {
+    "name": "intel-scam-patterns",
+    "method": "GET",
+    "path": "/api/v1/intelligence/scam-patterns/{id}",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 171851
+  },
+  {
+    "name": "intel-fake-store",
+    "method": "GET",
+    "path": "/api/v1/intelligence/fake-store/{id}",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 171860
+  },
+  {
+    "name": "intel-timeline",
+    "method": "GET",
+    "path": "/api/v1/intelligence/timeline/{id}",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 171871
+  },
+  {
+    "name": "intel-explanations",
+    "method": "GET",
+    "path": "/api/v1/intelligence/explanations/{id}",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 171880
+  },
+  {
+    "name": "public-scan",
+    "method": "GET",
+    "path": "/api/v1/public/scan?url=google.com",
+    "status": 200,
+    "ok": true,
+    "note": "body={\"analysis_id\": \"a6be1077-7213-4f81-8bc8-e17aed17ece3\", \"url\": \"https://google.c",
+    "elapsed_ms": 171886
+  },
+  {
+    "name": "threat-intel-list",
+    "method": "GET",
+    "path": "/api/v1/threat-intel",
+    "status": 200,
+    "ok": true,
+    "note": "",
+    "elapsed_ms": 171890
+  },
+  {
+    "name": "soc-dashboard",
+    "method": "GET",
+    "path": "/api/v1/soc/dashboard",
+    "status": 200,
+    "ok": true,
+    "note": "registered",
+    "elapsed_ms": 171909
+  },
+  {
+    "name": "soc-alerts",
+    "method": "GET",
+    "path": "/api/v1/soc/alerts",
+    "status": 200,
+    "ok": true,
+    "note": "registered",
+    "elapsed_ms": 171917
+  },
+  {
+    "name": "soc-graph",
+    "method": "GET",
+    "path": "/api/v1/soc/graph",
+    "status": 200,
+    "ok": true,
+    "note": "registered",
+    "elapsed_ms": 171925
+  },
+  {
+    "name": "soc-threat-categories",
+    "method": "GET",
+    "path": "/api/v1/soc/threat-categories",
+    "status": 200,
+    "ok": true,
+    "note": "registered",
+    "elapsed_ms": 171933
+  },
+  {
+    "name": "soc-geography",
+    "method": "GET",
+    "path": "/api/v1/soc/geography",
+    "status": 200,
+    "ok": true,
+    "note": "registered",
+    "elapsed_ms": 171984
+  },
+  {
+    "name": "soc-activity-feed",
+    "method": "GET",
+    "path": "/api/v1/soc/activity-feed",
+    "status": 200,
+    "ok": true,
+    "note": "registered",
+    "elapsed_ms": 171992
+  },
+  {
+    "name": "soc-alerts-counts",
+    "method": "GET",
+    "path": "/api/v1/soc/alerts/counts",
+    "status": 200,
+    "ok": true,
+    "note": "registered",
+    "elapsed_ms": 172001
+  },
+  {
+    "name": "soc-alerts-counts-auth",
+    "method": "GET-AUTH",
+    "path": "/api/v1/soc/alerts/counts (with auth)",
+    "status": 200,
+    "ok": true,
+    "note": "registered",
+    "elapsed_ms": 172010
+  },
+  {
+    "name": "soc-stats",
+    "method": "GET",
+    "path": "/api/v1/soc/stats",
+    "status": 404,
+    "ok": false,
+    "note": "MISSING -> frontend integration gap",
+    "elapsed_ms": 172013
+  },
+  {
+    "name": "soc-iocs",
+    "method": "GET",
+    "path": "/api/v1/soc/iocs",
+    "status": 404,
+    "ok": false,
+    "note": "MISSING -> frontend integration gap",
+    "elapsed_ms": 172017
+  },
+  {
+    "name": "soc-cases",
+    "method": "GET",
+    "path": "/api/v1/soc/cases",
+    "status": 404,
+    "ok": false,
+    "note": "MISSING -> frontend integration gap",
+    "elapsed_ms": 172020
+  },
+  {
+    "name": "soc-hunt",
+    "method": "POST",
+    "path": "/api/v1/soc/hunt",
+    "status": 404,
+    "ok": false,
+    "note": "MISSING -> frontend integration gap",
+    "elapsed_ms": 172024
+  },
+  {
+    "name": "soc-timeline",
+    "method": "GET",
+    "path": "/api/v1/soc/timeline",
+    "status": 404,
+    "ok": false,
+    "note": "MISSING -> frontend integration gap",
+    "elapsed_ms": 172027
+  },
+  {
+    "name": "soc-playbooks",
+    "method": "GET",
+    "path": "/api/v1/soc/playbooks",
+    "status": 404,
+    "ok": false,
+    "note": "MISSING -> frontend integration gap",
+    "elapsed_ms": 172030
+  },
+  {
+    "name": "soc-assistant",
+    "method": "POST",
+    "path": "/api/v1/soc/assistant/ask",
+    "status": 404,
+    "ok": false,
+    "note": "MISSING -> frontend integration gap",
+    "elapsed_ms": 172034
+  },
+  {
+    "name": "soc-security",
+    "method": "GET",
+    "path": "/api/v1/soc/security",
+    "status": 404,
+    "ok": false,
+    "note": "MISSING -> frontend integration gap",
+    "elapsed_ms": 172037
+  },
+  {
+    "name": "soc-audit",
+    "method": "GET",
+    "path": "/api/v1/soc/audit",
+    "status": 404,
+    "ok": false,
+    "note": "MISSING -> frontend integration gap",
+    "elapsed_ms": 172042
+  },
+  {
+    "name": "soc-scan-process",
+    "method": "POST",
+    "path": "/api/v1/soc/scan/process",
+    "status": 404,
+    "ok": false,
+    "note": "MISSING -> frontend integration gap",
+    "elapsed_ms": 172046
+  },
+  {
+    "name": "admin-health",
+    "method": "GET",
+    "path": "/api/v1/admin/system/health",
+    "status": 403,
+    "ok": true,
+    "note": "403 expected for non-admin",
+    "elapsed_ms": 172054
+  }
+]
