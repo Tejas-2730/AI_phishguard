@@ -3,7 +3,7 @@
 # Inference ONLY (no training libraries) — keeps the image lean
 # ============================================================
 
-fastapi>=0.111.0,<0.112.0
+fastapi>=0.141.1,<0.142.0
 uvicorn[standard]>=0.29.0,<0.30.0
 
 # --- Model runtimes ---
